@@ -1,4 +1,4 @@
-# Intercompany loan accounting workspace
+# Accounting workspace
 
 An accounting concept library with a browser-based, principal-only intercompany loan scenario model. Serve this directory with any static web server; for example, run `python -m http.server 8000` here and open `http://localhost:8000` for the concept home page. Open `http://localhost:8000/intercompany-loan.html` for the interactive loan model.
 
