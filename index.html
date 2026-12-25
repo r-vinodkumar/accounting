@@ -4,253 +4,81 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f6f2">
-    <meta name="description" content="An interactive, illustrative intercompany loan accounting workspace.">
-    <title>Intercompany | Loan accounting workspace</title>
+    <meta name="description" content="Browse interactive accounting concepts and practical learning models.">
+    <title>Accounting | Concepts and guides</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <script src="ledger.js" defer></script>
-    <script src="app.js" defer></script>
+    <script src="concepts.js" defer></script>
   </head>
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="Intercompany home">
+        <a class="brand" href="index.html" aria-label="Accounting home">
           <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span>intercompany<span class="brand-period">.</span></span>
+          <span>accounting<span class="brand-period">.</span></span>
         </a>
         <div class="topbar-right">
-          <span class="workspace-label">ACCOUNTING WORKSPACE</span>
-          <span class="avatar" aria-hidden="true">IC</span>
+          <span class="workspace-label">CONCEPT LIBRARY</span>
+          <span class="avatar" aria-hidden="true">AC</span>
         </div>
       </header>
 
-      <main>
-        <section class="intro">
-          <div>
-            <div class="eyebrow"><span class="eyebrow-dot"></span> INTERCOMPANY LOAN MODEL</div>
-            <h1>One transfer.<br><span>Two clear books.</span></h1>
-            <p class="intro-copy">Explore how a loan between related companies moves through each entity’s ledger and balance sheet.</p>
+      <main class="home-main">
+        <section class="home-hero">
+          <div class="home-hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> ACCOUNTING CONCEPTS</div>
+            <h1>Make sense of<br><span>the numbers.</span></h1>
+            <p class="intro-copy">Explore accounting concepts through clear explanations and interactive examples. Start with a topic, follow the entries, and see how the numbers connect.</p>
           </div>
-          <div class="scenario-pill"><span class="live-dot"></span> LIVE SCENARIO <span class="pill-divider"></span><span id="event-count">2 events</span></div>
+          <div class="home-search-card">
+            <span class="search-card-kicker">FIND A CONCEPT</span>
+            <form id="concept-search" class="concept-search home-search" action="index.html" method="get" role="search">
+              <label class="sr-only" for="concept-query">Search accounting concepts</label>
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="concept-query" type="search" name="q" placeholder="Try “intercompany loan”">
+              <button type="submit" aria-label="Search concepts">Search</button>
+            </form>
+            <p class="search-helper">Search by topic or keyword</p>
+          </div>
         </section>
 
-        <section class="workspace" aria-label="Intercompany loan accounting workspace">
-          <aside class="panel inputs-panel">
-            <div class="panel-heading">
-              <div>
-                <div class="section-kicker">01 / SCENARIO</div>
-                <h2>Build your scenario</h2>
-                <p class="section-description">Name the loan separately in each book, then add repayments or closure.</p>
-              </div>
-              <span class="step-icon" aria-hidden="true">✳</span>
+        <section class="concept-library" aria-labelledby="concepts-heading">
+          <div class="library-heading">
+            <div>
+              <div class="section-kicker">THE LIBRARY</div>
+              <h2 id="concepts-heading">Explore concepts</h2>
             </div>
+            <span class="concept-count" id="concept-count">1 concept</span>
+          </div>
 
-            <div class="entity-fields">
-              <div class="entity-field">
-                <label class="field-label" for="lender-name">LENDER</label>
-                <div class="entity-input lender-entity">
-                  <span class="entity-symbol">L</span>
-                  <input id="lender-name" type="text" maxlength="40" value="Company A" aria-label="Lender company name">
-                </div>
+          <div class="concept-grid" id="concept-grid">
+            <article class="concept-card" data-concept data-search="intercompany loan intercompany loans related companies lender borrower journal entries ledger balance sheet receivable payable repayment closure double entry">
+              <div class="concept-card-top">
+                <span class="concept-category"><span class="concept-category-dot"></span> INTERCOMPANY ACCOUNTING</span>
+                <span class="concept-card-icon" aria-hidden="true">⇄</span>
               </div>
-              <div class="entity-field">
-                <label class="field-label" for="borrower-name">BORROWER</label>
-                <div class="entity-input borrower-entity">
-                  <span class="entity-symbol">B</span>
-                  <input id="borrower-name" type="text" maxlength="40" value="Company B" aria-label="Borrower company name">
-                </div>
+              <h3>Intercompany loan</h3>
+              <p>Follow a loan between related companies from the initial transfer through principal repayments and closure.</p>
+              <div class="concept-card-tags">
+                <span>Journal entries</span><span>Ledger</span><span>Balance sheet</span>
               </div>
-              <div class="entity-field">
-                <label class="field-label" for="currency">CURRENCY</label>
-                <div class="select-wrap">
-                  <select id="currency" aria-label="Currency">
-                    <option value="USD">USD — US Dollar</option>
-                    <option value="EUR">EUR — Euro</option>
-                    <option value="GBP">GBP — Pound sterling</option>
-                    <option value="INR">INR — Indian rupee</option>
-                    <option value="CAD">CAD — Canadian dollar</option>
-                    <option value="AUD">AUD — Australian dollar</option>
-                  </select>
-                </div>
-              </div>
-            </div>
+              <a class="concept-card-link" href="intercompany-loan.html">Explore concept <span aria-hidden="true">→</span></a>
+            </article>
 
-            <div class="events-heading">
-              <div>
-                <div class="section-kicker">TRANSACTION TIMELINE</div>
-                <span class="events-title">Your events <span id="event-count-inline">2</span></span>
-              </div>
-              <span class="chronology-label">OLDEST FIRST</span>
-            </div>
-
-            <div id="event-list" class="event-list" aria-live="polite"></div>
-
-            <div class="add-event-area">
-              <div class="section-kicker">ADD AN EVENT</div>
-              <div class="add-event-buttons">
-                <button class="add-event-button" type="button" data-add="loan"><span class="add-icon loan-add">↗</span>Loan</button>
-                <button class="add-event-button" type="button" data-add="repayment"><span class="add-icon repayment-add">↙</span>Repayment</button>
-                <button class="add-event-button" type="button" data-add="closure"><span class="add-icon closure-add">✓</span>Close loan</button>
-              </div>
-            </div>
-            <p id="no-loans-hint" class="no-loans-hint" hidden>Add a loan before creating a repayment or closure.</p>
-          </aside>
+            <article class="concept-coming-soon" aria-label="More accounting concepts coming soon">
+              <span class="coming-soon-icon" aria-hidden="true">＋</span>
+              <strong>More concepts, one library</strong>
+              <p>New accounting topics will be added here as interactive guides.</p>
+            </article>
+          </div>
+          <p class="no-concepts" id="no-concepts" hidden>No concepts match that search. Try a broader term.</p>
         </section>
 
-        <section class="accounting-sections" aria-label="Accounting outputs">
-          <details class="panel accounting-section journal-section" open>
-            <summary class="accounting-summary">
-              <div>
-                <div class="section-kicker">01 / DOUBLE ENTRY</div>
-                <h2>Journal entries</h2>
-                <p class="section-description">See the debit and credit posted by each company for every event.</p>
-              </div>
-              <span class="section-summary-right"><span class="step-icon ledger-step-icon" aria-hidden="true">⇄</span><span class="collapse-chevron" aria-hidden="true"></span></span>
-            </summary>
-            <div class="accounting-section-content">
-              <div class="accounting-steps" aria-label="How the accounting works">
-                <article class="accounting-step">
-                  <span class="accounting-step-number">1</span>
-                  <div><strong>Loan issued</strong><p>Lender debits its receivable and credits cash. Borrower debits cash and credits its payable.</p></div>
-                </article>
-                <article class="accounting-step">
-                  <span class="accounting-step-number">2</span>
-                  <div><strong>Principal repaid</strong><p>Lender debits cash and credits receivable. Borrower debits payable and credits cash.</p></div>
-                </article>
-                <article class="accounting-step">
-                  <span class="accounting-step-number">3</span>
-                  <div><strong>Loan closed</strong><p>The remaining principal is settled, bringing both intercompany balances to zero.</p></div>
-                </article>
-              </div>
-              <div class="journal-table-wrap">
-                <table class="journal-table">
-                  <thead><tr><th>DATE</th><th>EVENT</th><th>ENTITY</th><th>ACCOUNT</th><th class="numeric">DEBIT</th><th class="numeric">CREDIT</th></tr></thead>
-                  <tbody id="journal-entries"></tbody>
-                </table>
-              </div>
-            </div>
-          </details>
-
-          <details class="panel accounting-section ledger-section">
-            <summary class="accounting-summary">
-              <div>
-                <div class="section-kicker">02 / ACCOUNT BALANCES</div>
-                <h2>Ledger</h2>
-                <p class="section-description">Running receivable and payable balances after each posted event.</p>
-              </div>
-              <span class="section-summary-right"><span class="section-value" id="ledger-summary">Receivable $42,000.00 · Payable $42,000.00</span><span class="collapse-chevron" aria-hidden="true"></span></span>
-            </summary>
-            <div class="accounting-section-content">
-              <div class="stacked-cards ledger-stack">
-                <article class="detail-card ledger-card" aria-labelledby="lender-ledger-title">
-                  <div class="card-topline">
-                    <div>
-                      <span class="card-overline">LENDER PERSPECTIVE</span>
-                      <h3 id="lender-ledger-title">Company A</h3>
-                    </div>
-                    <span class="account-tag asset-tag">ASSET · RECEIVABLE</span>
-                  </div>
-                  <div class="table-scroll">
-                    <table>
-                      <thead><tr><th>DATE / EVENT</th><th class="numeric">DEBIT</th><th class="numeric">CREDIT</th><th class="numeric">BALANCE</th></tr></thead>
-                      <tbody id="lender-ledger"></tbody>
-                    </table>
-                  </div>
-                  <div class="ledger-total"><span>Intercompany receivable</span><strong id="lender-receivable">$42,000.00</strong></div>
-                </article>
-                <article class="detail-card ledger-card" aria-labelledby="borrower-ledger-title">
-                  <div class="card-topline">
-                    <div>
-                      <span class="card-overline">BORROWER PERSPECTIVE</span>
-                      <h3 id="borrower-ledger-title">Company B</h3>
-                    </div>
-                    <span class="account-tag liability-tag">LIABILITY · PAYABLE</span>
-                  </div>
-                  <div class="table-scroll">
-                  <table>
-                    <thead><tr><th>DATE / EVENT</th><th class="numeric">DEBIT</th><th class="numeric">CREDIT</th><th class="numeric">BALANCE</th></tr></thead>
-                    <tbody id="borrower-ledger"></tbody>
-                  </table>
-                  </div>
-                  <div class="ledger-total"><span>Intercompany payable</span><strong id="borrower-payable">$42,000.00</strong></div>
-                </article>
-              </div>
-            </div>
-          </details>
-
-          <details class="panel accounting-section balance-section">
-            <summary class="accounting-summary">
-              <div>
-                <div class="section-kicker">03 / FINANCIAL POSITION</div>
-                <h2>Balance sheet</h2>
-                <p class="section-description">Scenario-only cash and intercompany balances, from both companies’ books.</p>
-              </div>
-              <span class="section-summary-right"><span class="section-value" id="balance-summary">Both entities balanced</span><span class="collapse-chevron" aria-hidden="true"></span></span>
-            </summary>
-            <div class="accounting-section-content">
-              <div class="stacked-cards balance-stack">
-                <article class="detail-card balance-card lender-balance-card">
-                  <div class="balance-card-header">
-                    <div>
-                      <span class="card-overline">LENDER · AS OF <span data-as-of></span></span>
-                      <h3 id="lender-bs-title">Company A</h3>
-                    </div>
-                    <span class="balance-icon" aria-hidden="true">↗</span>
-                  </div>
-                  <div class="balance-lines">
-                    <div class="balance-category">ASSETS</div>
-                    <div class="balance-line"><span>Cash · net movement</span><strong id="lender-cash">$0.00</strong></div>
-                    <details class="balance-note">
-                      <summary>
-                        <span>Intercompany receivable</span>
-                        <span class="balance-note-total" id="lender-bs-receivable">$42,000.00</span>
-                        <span class="balance-note-toggle">Details <span aria-hidden="true">⌄</span></span>
-                      </summary>
-                      <div class="balance-note-content" id="lender-balance-note"></div>
-                    </details>
-                    <div class="balance-line balance-subtotal"><span>Total assets</span><strong id="lender-assets">$0.00</strong></div>
-                    <div class="balance-category liabilities-category">LIABILITIES &amp; EQUITY</div>
-                    <div class="balance-line"><span>Total liabilities &amp; equity</span><strong id="lender-equity">$0.00</strong></div>
-                  </div>
-                  <div class="balanced-indicator"><span>✓</span><span id="lender-balance-status">BALANCED</span></div>
-                </article>
-                <article class="detail-card balance-card borrower-balance-card">
-                  <div class="balance-card-header">
-                    <div>
-                      <span class="card-overline">BORROWER · AS OF <span data-as-of></span></span>
-                      <h3 id="borrower-bs-title">Company B</h3>
-                    </div>
-                    <span class="balance-icon borrower-balance-icon" aria-hidden="true">↙</span>
-                  </div>
-                  <div class="balance-lines">
-                    <div class="balance-category">ASSETS</div>
-                    <div class="balance-line"><span>Cash · net movement</span><strong id="borrower-cash">$0.00</strong></div>
-                    <div class="balance-line balance-subtotal"><span>Total assets</span><strong id="borrower-assets">$0.00</strong></div>
-                    <div class="balance-category liabilities-category">LIABILITIES &amp; EQUITY</div>
-                    <details class="balance-note">
-                      <summary>
-                        <span>Intercompany payable</span>
-                        <span class="balance-note-total" id="borrower-bs-payable">$42,000.00</span>
-                        <span class="balance-note-toggle">Details <span aria-hidden="true">⌄</span></span>
-                      </summary>
-                      <div class="balance-note-content" id="borrower-balance-note"></div>
-                    </details>
-                    <div class="balance-line"><span>Equity · net movement</span><strong id="borrower-equity">$0.00</strong></div>
-                    <div class="balance-line balance-subtotal"><span>Total liabilities &amp; equity</span><strong id="borrower-total">$0.00</strong></div>
-                  </div>
-                  <div class="balanced-indicator"><span>✓</span><span id="borrower-balance-status">BALANCED</span></div>
-                </article>
-              </div>
-            </div>
-          </details>
-        </section>
-
-        <footer class="page-footer">
+        <footer class="home-footer">
           <span class="footer-mark" aria-hidden="true">i</span>
-          <p><strong>Illustrative model, not accounting advice.</strong> Principal-only postings; interest, tax, fees, FX and opening balances are excluded. Confirm the treatment under your applicable accounting standards and local requirements.</p>
-          <span class="footer-version">PRINCIPAL ONLY <span>·</span> DOUBLE ENTRY</span>
+          <p>Educational examples are illustrative and do not replace guidance for your accounting standards or jurisdiction.</p>
         </footer>
       </main>
     </div>
