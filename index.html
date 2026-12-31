@@ -19,10 +19,12 @@
           <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
           <span>accounting<span class="brand-period">.</span></span>
         </a>
-        <div class="topbar-right">
-          <span class="workspace-label">CONCEPT LIBRARY</span>
-          <span class="avatar" aria-hidden="true">AC</span>
-        </div>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a class="site-nav-link" href="index.html" aria-current="page">Concepts</a>
+          <a class="site-nav-link" href="concepts/intercompany-loan.html">Intercompany loan</a>
+          <a class="site-nav-link" href="concepts/vendor-payments.html">Vendor payments</a>
+          <a class="site-nav-link" href="concepts/customer-collections.html">Customer collections</a>
+        </nav>
       </header>
 
       <main class="home-main">
@@ -50,9 +52,8 @@
               <div class="section-kicker">THE LIBRARY</div>
               <h2 id="concepts-heading">Explore concepts</h2>
             </div>
-            <span class="concept-count" id="concept-count">1 concept</span>
+            <span class="concept-count" id="concept-count">3 concepts</span>
           </div>
-
           <div class="concept-grid" id="concept-grid">
             <article class="concept-card" data-concept data-search="intercompany loan intercompany loans related companies lender borrower journal entries ledger balance sheet receivable payable repayment closure double entry">
               <div class="concept-card-top">
@@ -64,13 +65,33 @@
               <div class="concept-card-tags">
                 <span>Journal entries</span><span>Ledger</span><span>Balance sheet</span>
               </div>
-              <a class="concept-card-link" href="intercompany-loan.html">Explore concept <span aria-hidden="true">→</span></a>
+              <a class="concept-card-link" href="concepts/intercompany-loan.html">Explore concept <span aria-hidden="true">→</span></a>
             </article>
 
-            <article class="concept-coming-soon" aria-label="More accounting concepts coming soon">
-              <span class="coming-soon-icon" aria-hidden="true">＋</span>
-              <strong>More concepts, one library</strong>
-              <p>New accounting topics will be added here as interactive guides.</p>
+            <article class="concept-card" data-concept data-search="vendor payment procurement purchase goods inventory cash credit supplier accounts payable trade payable settlement invoice journal entries">
+              <div class="concept-card-top">
+                <span class="concept-category"><span class="concept-category-dot"></span> PURCHASING &amp; PAYABLES</span>
+                <span class="concept-card-icon" aria-hidden="true">↙</span>
+              </div>
+              <h3>Vendor payments</h3>
+              <p>Compare cash and credit purchases, see when inventory and supplier payables are recorded, and follow settlement.</p>
+              <div class="concept-card-tags">
+                <span>Cash vs. credit</span><span>Inventory</span><span>Accounts payable</span>
+              </div>
+              <a class="concept-card-link" href="concepts/vendor-payments.html">Explore concept <span aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="concept-card" data-concept data-search="customer collections receipts cash credit sales accounts receivable revenue trade receivable settlement journal entries collections">
+              <div class="concept-card-top">
+                <span class="concept-category"><span class="concept-category-dot"></span> SALES &amp; RECEIVABLES</span>
+                <span class="concept-card-icon" aria-hidden="true">↗</span>
+              </div>
+              <h3>Customer collections</h3>
+              <p>See how cash and credit sales are recorded, when revenue is recognized, and how later customer receipts clear receivables.</p>
+              <div class="concept-card-tags">
+                <span>Cash vs. credit</span><span>Revenue</span><span>Accounts receivable</span>
+              </div>
+              <a class="concept-card-link" href="concepts/customer-collections.html">Explore concept <span aria-hidden="true">→</span></a>
             </article>
           </div>
           <p class="no-concepts" id="no-concepts" hidden>No concepts match that search. Try a broader term.</p>
