@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f2">
+    <meta name="description" content="Compare the accounting for cash and credit purchases of goods, including supplier payment.">
+    <title>Vendor Payments | Accounting</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <script src="../trade-ledger.js" defer></script>
+    <script src="../trade-app.js" defer></script>
+  </head>
+  <body data-model="vendor">
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="../index.html" aria-label="Accounting home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>accounting<span class="brand-period">.</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a class="site-nav-link" href="../index.html">Concepts</a>
+          <a class="site-nav-link" href="intercompany-loan.html">Intercompany loan</a>
+          <a class="site-nav-link" href="vendor-payments.html" aria-current="page">Vendor payments</a>
+          <a class="site-nav-link" href="customer-collections.html">Customer collections</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> PURCHASING &amp; PAYABLES</div>
+            <h1>Buy the goods.<br><span>Track what’s owed.</span></h1>
+            <p class="intro-copy">Compare paying a supplier immediately with buying on credit. The goods are recognized when received; payment timing determines whether cash or a payable changes.</p>
+          </div>
+          <div class="scenario-pill"><span class="live-dot"></span> LIVE SCENARIO <span class="pill-divider"></span><span id="event-count">3 events</span></div>
+        </section>
+
+        <nav class="concept-nav" aria-label="Concept navigation">
+          <a class="all-concepts-link" href="../index.html">← All concepts</a>
+          <form class="concept-search subpage-search" action="../index.html" method="get" role="search">
+            <label class="sr-only" for="subpage-concept-search">Search accounting concepts</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="subpage-concept-search" type="search" name="q" placeholder="Search accounting concepts">
+            <button type="submit">Search</button>
+          </form>
+        </nav>
+
+        <section class="workspace" aria-label="Vendor payment accounting workspace">
+          <aside class="panel inputs-panel">
+            <div class="panel-heading">
+              <div>
+                <div class="section-kicker">01 / SCENARIO</div>
+                <h2>Build your scenario</h2>
+                <p class="section-description">Add cash or credit purchases, then record supplier payments and watch the balances move.</p>
+              </div>
+              <span class="step-icon" aria-hidden="true">✳</span>
+            </div>
+
+            <div class="entity-fields trade-fields">
+              <div class="entity-field">
+                <label class="field-label" for="counterparty-name">SUPPLIER</label>
+                <div class="entity-input lender-entity">
+                  <span class="entity-symbol">V</span>
+                  <input id="counterparty-name" type="text" maxlength="40" value="Northstar Supplies" aria-label="Supplier name">
+                </div>
+              </div>
+              <div class="entity-field">
+                <label class="field-label" for="currency">CURRENCY</label>
+                <div class="select-wrap">
+                  <select id="currency" aria-label="Currency">
+                    <option value="USD">USD — US Dollar</option>
+                    <option value="EUR">EUR — Euro</option>
+                    <option value="GBP">GBP — Pound sterling</option>
+                    <option value="INR">INR — Indian rupee</option>
+                    <option value="CAD">CAD — Canadian dollar</option>
+                    <option value="AUD">AUD — Australian dollar</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="events-heading">
+              <div>
+                <div class="section-kicker">TRANSACTION TIMELINE</div>
+                <span class="events-title">Your events <span id="event-count-inline">3</span></span>
+              </div>
+              <span class="chronology-label">OLDEST FIRST</span>
+            </div>
+            <div id="event-list" class="event-list" aria-live="polite"></div>
+
+            <div class="add-event-area">
+              <div class="section-kicker">ADD AN EVENT</div>
+              <div class="add-event-buttons">
+                <button class="add-event-button" type="button" data-add="purchase-cash"><span class="add-icon loan-add">↙</span>Cash purchase</button>
+                <button class="add-event-button" type="button" data-add="purchase-credit"><span class="add-icon repayment-add">↗</span>Credit purchase</button>
+                <button class="add-event-button" type="button" data-add="payment"><span class="add-icon closure-add">✓</span>Pay vendor</button>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="accounting-sections" aria-label="Vendor accounting outputs">
+          <details class="panel accounting-section journal-section" open>
+            <summary class="accounting-summary">
+              <div>
+                <div class="section-kicker">01 / DOUBLE ENTRY</div>
+                <h2>Journal entries</h2>
+                <p class="section-description">Every posted purchase and supplier payment appears here.</p>
+              </div>
+              <span class="section-summary-right"><span class="step-icon ledger-step-icon" aria-hidden="true">⇄</span><span class="collapse-chevron" aria-hidden="true"></span></span>
+            </summary>
+            <div class="accounting-section-content">
+              <div class="accounting-steps">
+                <article class="accounting-step">
+                  <span class="accounting-step-number">1</span>
+                  <div><strong>Cash purchase</strong><p>Inventory increases; cash decreases by the same amount.</p></div>
+                </article>
+                <article class="accounting-step">
+                  <span class="accounting-step-number">2</span>
+                  <div><strong>Credit purchase</strong><p>Inventory and Accounts Payable increase. No cash moves until settlement.</p></div>
+                </article>
+                <article class="accounting-step">
+                  <span class="accounting-step-number">3</span>
+                  <div><strong>Pay the supplier</strong><p>Accounts Payable and cash decrease. The purchase is not recorded a second time.</p></div>
+                </article>
+              </div>
+              <div class="journal-table-wrap">
+                <table class="journal-table">
+                  <thead><tr><th>DATE</th><th>EVENT</th><th>ACCOUNT</th><th class="numeric">DEBIT</th><th class="numeric">CREDIT</th></tr></thead>
+                  <tbody id="journal-entries"></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details class="panel accounting-section ledger-section" open>
+            <summary class="accounting-summary">
+              <div>
+                <div class="section-kicker">02 / ACCOUNT BALANCES</div>
+                <h2>Ledger</h2>
+                <p class="section-description">Running balances for cash, inventory, and supplier payable accounts.</p>
+              </div>
+              <span class="section-summary-right"><span class="section-value" id="ledger-summary"></span><span class="collapse-chevron" aria-hidden="true"></span></span>
+            </summary>
+            <div class="accounting-section-content">
+              <div class="stacked-cards ledger-stack" id="account-ledgers"></div>
+            </div>
+          </details>
+
+          <details class="panel accounting-section balance-section" open>
+            <summary class="accounting-summary">
+              <div>
+                <div class="section-kicker">03 / FINANCIAL POSITION</div>
+                <h2>Balance sheet</h2>
+                <p class="section-description">Scenario-only balances from a zero opening-balance baseline.</p>
+              </div>
+              <span class="section-summary-right"><span class="section-value" id="balance-summary"></span><span class="collapse-chevron" aria-hidden="true"></span></span>
+            </summary>
+            <div class="accounting-section-content">
+              <div class="stacked-cards balance-stack" id="balance-cards"></div>
+              <p class="section-description">Cash is shown as scenario net movement; inventory reflects purchases only. Consumption or sale of inventory is not modeled.</p>
+            </div>
+          </details>
+        </section>
+
+        <footer class="page-footer">
+          <span class="footer-mark" aria-hidden="true">i</span>
+          <p><strong>Illustrative model, not accounting advice.</strong> Assumes control of resale inventory passes on receipt. Taxes, freight, returns, discounts, and inventory costing are excluded. Supplier advances before receipt are not modeled. Confirm the treatment under your applicable accounting standards and local requirements.</p>
+          <span class="footer-version">CASH OR CREDIT <span>·</span> DOUBLE ENTRY</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
